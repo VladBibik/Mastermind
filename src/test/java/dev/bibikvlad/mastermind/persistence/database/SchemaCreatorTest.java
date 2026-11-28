@@ -464,7 +464,8 @@ public class SchemaCreatorTest {
 
         try (PreparedStatement statement = connection.prepareStatement(deletePlayerQuery)) {
             statement.setString(1, playerName);
-            statement.executeUpdate();
+
+            assertEquals(1, statement.executeUpdate());
         }
     }
 }
