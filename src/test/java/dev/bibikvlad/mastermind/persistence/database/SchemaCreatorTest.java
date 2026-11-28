@@ -274,9 +274,9 @@ public class SchemaCreatorTest {
 
         try (PreparedStatement statement = connection.prepareStatement(insertPlayerConfigQuery)) {
             statement.setLong(1, 1L);
-            statement.setLong(1, 777_777_777L);
-            statement.setString(1, GameResult.LOSE.name());
-            statement.setInt(1, 7);
+            statement.setLong(2, 777_777_777L);
+            statement.setString(3, GameResult.LOSE.name());
+            statement.setInt(4, 7);
 
             assertThrows(SQLException.class, statement::executeUpdate);
         }
@@ -292,9 +292,9 @@ public class SchemaCreatorTest {
 
         try (PreparedStatement statement = connection.prepareStatement(insertPlayerConfigQuery)) {
             statement.setLong(1, insertPlayer());
-            statement.setLong(1, -777_777_777L);
-            statement.setString(1, GameResult.LOSE.name());
-            statement.setInt(1, 7);
+            statement.setLong(2, -777_777_777L);
+            statement.setString(3, GameResult.LOSE.name());
+            statement.setInt(4, 7);
 
             assertThrows(SQLException.class, statement::executeUpdate);
         }
@@ -310,9 +310,9 @@ public class SchemaCreatorTest {
 
         try (PreparedStatement statement = connection.prepareStatement(insertPlayerConfigQuery)) {
             statement.setLong(1, insertPlayer());
-            statement.setLong(1, 777_777_777L);
-            statement.setString(1, GameResult.LOSE.name());
-            statement.setInt(1, -7);
+            statement.setLong(2, 777_777_777L);
+            statement.setString(3, GameResult.LOSE.name());
+            statement.setInt(4, -7);
 
             assertThrows(SQLException.class, statement::executeUpdate);
         }
