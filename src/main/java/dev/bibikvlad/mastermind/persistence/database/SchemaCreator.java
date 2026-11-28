@@ -21,7 +21,7 @@ public class SchemaCreator {
                 CREATE TABLE IF NOT EXISTS players (
                     player_id INTEGER PRIMARY KEY AUTOINCREMENT,
                     player_name TEXT UNIQUE NOT NULL,
-                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                     CHECK (length(player_name) <= 100)
                 );""";
 
@@ -68,7 +68,7 @@ public class SchemaCreator {
                     duration_milliseconds INTEGER NOT NULL CHECK (duration_milliseconds >= 0),
                     result TEXT NOT NULL CHECK (result IN('WIN', 'LOSE', 'CANCELED')),
                     number_of_turns INTEGER NOT NULL CHECK (number_of_turns >= 0),
-                    started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    started_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                     FOREIGN KEY (player_id) REFERENCES players(player_id) ON DELETE CASCADE
                 );""";
 
