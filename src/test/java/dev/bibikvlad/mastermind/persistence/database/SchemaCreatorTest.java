@@ -189,10 +189,10 @@ public class SchemaCreatorTest {
                 """;
 
         try (PreparedStatement statement = connection.prepareStatement(query)) {
-            statement.setString(1, "TEST_PLAYER");
+            statement.setString(1, playerName);
             statement.executeUpdate();
 
-            statement.setString(1, "TEST_PLAYER");
+            statement.setString(1, playerName);
 
             assertThrows(SQLException.class, statement::executeUpdate);
         }
