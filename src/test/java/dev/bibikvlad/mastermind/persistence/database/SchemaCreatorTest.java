@@ -252,12 +252,12 @@ public class SchemaCreatorTest {
     @Test
     @DisplayName("Rejects nonexistent player IDs in player last selected")
     void rejectsNonexistentPlayerIdsInPlayerLastSelected() throws SQLException {
-        String insertPlayerConfigQuery = """
+        String insertPlayerLastSelectedQuery = """
                 INSERT INTO player_last_selected (player_id)
                 VALUES (?)
                 """;
 
-        try (PreparedStatement statement = connection.prepareStatement(insertPlayerConfigQuery)) {
+        try (PreparedStatement statement = connection.prepareStatement(insertPlayerLastSelectedQuery)) {
             statement.setLong(1, 1L);
 
             assertThrows(SQLException.class, statement::executeUpdate);
