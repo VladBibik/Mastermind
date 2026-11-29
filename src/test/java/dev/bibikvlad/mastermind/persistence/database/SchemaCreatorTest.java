@@ -45,7 +45,7 @@ public class SchemaCreatorTest {
                 """;
 
         String selectQuery = """
-                SELECT player_name
+                SELECT player_name, created_at
                 FROM players
                 WHERE player_name = ?
                 """;
@@ -61,6 +61,7 @@ public class SchemaCreatorTest {
             try (ResultSet resultSet = statement.executeQuery()) {
                 assertTrue(resultSet.next());
                 assertEquals(playerName, resultSet.getString("player_name"));
+                assertNotNull(resultSet.getString("created_at"));
                 assertFalse(resultSet.next());
             }
         }
