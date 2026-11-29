@@ -138,6 +138,7 @@ public class SchemaCreatorTest {
             try (ResultSet resultSet = statement.executeQuery()) {
                 assertTrue(resultSet.next());
                 assertEquals(playerId, resultSet.getLong("player_id"));
+                assertNotNull(resultSet.getString("last_selected_at"));
                 assertFalse(resultSet.next());
             }
         }
@@ -174,6 +175,7 @@ public class SchemaCreatorTest {
                 assertEquals(777_777_777L, resultSet.getLong("duration_milliseconds"));
                 assertEquals(GameResult.WIN.name(), resultSet.getString("result"));
                 assertEquals(7, resultSet.getLong("number_of_turns"));
+                assertNotNull(resultSet.getString("started_at"));
 
                 assertFalse(resultSet.next());
             }
