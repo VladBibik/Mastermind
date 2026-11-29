@@ -429,8 +429,8 @@ public class SchemaCreatorTest {
     }
 
     @Test
-    @DisplayName("Rejects null value for created_at column of player table")
-    void rejectsNullValueForCreatedAtColumnOfPlayerTable() throws SQLException {
+    @DisplayName("Rejects null value for created_at column of players table")
+    void rejectsNullValueForCreatedAtColumnOfPlayersTable() throws SQLException {
         String insertPlayerQuery = """
                 INSERT INTO players (player_name, created_at)
                 VALUES (?, ?)
