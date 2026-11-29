@@ -217,7 +217,7 @@ public class SchemaCreatorTest {
     }
 
     @Test
-    @DisplayName("Rejects player names that contains more than 100 symbols")
+    @DisplayName("Rejects player names longer than 100 characters")
     void rejectsPlayerNamesLongerThan100Characters() throws SQLException {
         String query = """
                 INSERT INTO players (player_name)
