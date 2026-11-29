@@ -428,6 +428,22 @@ public class SchemaCreatorTest {
         }
     }
 
+    @Test
+    @DisplayName("Rejects null value for created_at column of player table")
+    void rejectsNullValueForCreatedAtColumnOfPlayerTable() throws SQLException {
+        String insertPlayerQuery = """
+                INSERT INTO players (player_name, created_at)
+                VALUES (?, ?)
+                """;
+
+        try (PreparedStatement statement = connection.prepareStatement(insertPlayerQuery)) {
+            statement.setString(1, playerName);
+            statement.setTimestamp(2, null);
+
+            assertThrows(SQLException.class, statement::executeUpdate);
+        }
+    }
+
     private long insertPlayer() throws SQLException {
         String insertPlayerQuery = """
                 INSERT INTO players (player_name)
