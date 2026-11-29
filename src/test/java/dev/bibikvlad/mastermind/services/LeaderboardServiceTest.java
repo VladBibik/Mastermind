@@ -10,9 +10,11 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
+import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 public class LeaderboardServiceTest {
@@ -29,15 +31,17 @@ public class LeaderboardServiceTest {
     @Test
     @DisplayName("Retrieves main leaderboard")
     void retrievesMainLeaderboard() {
-        List<MainLeaderboardEntry> mainLeaderboardEntries = List.of(
+        List<MainLeaderboardEntry> expectedEntries = List.of(
                 new MainLeaderboardEntry("TEST_PLAYER", 7, 777_777_777L),
                 new MainLeaderboardEntry("TEST_PLAYER2", 2, 222_777_777L)
         );
 
-        when(leaderboardRepository.getOverallLeaderboard()).thenReturn(mainLeaderboardEntries);
+        when(leaderboardRepository.getOverallLeaderboard()).thenReturn(expectedEntries);
 
-        assertTrue(leaderboardService.getMainLeaderboard().get().size() == 2);
+        Optional<List<MainLeaderboardEntry>> result = leaderboardService.getMainLeaderboard();
 
-        verify(leaderboardRepository, times(1)).getOverallLeaderboard();
+        assertEquals(Optional.of(expectedEntries), result);
+
+        verify(leaderboardRepository).getOverallLeaderboard();
     }
 }
