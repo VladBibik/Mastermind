@@ -1,6 +1,7 @@
 package dev.bibikvlad.mastermind.services;
 
 import dev.bibikvlad.mastermind.model.leaderboard.MainLeaderboardEntry;
+import dev.bibikvlad.mastermind.model.leaderboard.TimeLeaderboardEntry;
 import dev.bibikvlad.mastermind.persistence.leaderboard.repository.LeaderboardRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -43,5 +44,22 @@ public class LeaderboardServiceTest {
         assertEquals(Optional.of(expectedEntries), result);
 
         verify(leaderboardRepository).getOverallLeaderboard();
+    }
+
+    @Test
+    @DisplayName("Retrieves time leaderboard")
+    void retrievesTimeLeaderboard() {
+        List<TimeLeaderboardEntry> expectedEntries = List.of(
+                new TimeLeaderboardEntry("TEST_PLAYER", 777_777_777L),
+                new TimeLeaderboardEntry("TEST_PLAYER2", 777_777_777L)
+        );
+
+        when(leaderboardRepository.getTimeLeaderboard()).thenReturn(expectedEntries);
+
+        Optional<List<TimeLeaderboardEntry>> result = leaderboardService.getTimeLeaderboard();
+
+        assertEquals(Optional.of(expectedEntries), result);
+
+        verify(leaderboardRepository).getTimeLeaderboard();
     }
 }
