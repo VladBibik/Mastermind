@@ -504,6 +504,7 @@ public class SchemaCreatorTest {
 
             try (ResultSet resultSet = statement.executeQuery()) {
                 assertTrue(resultSet.next());
+
                 return resultSet.getLong("player_id");
             }
         }
