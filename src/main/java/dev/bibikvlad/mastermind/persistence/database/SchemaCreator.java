@@ -66,7 +66,7 @@ public class SchemaCreator {
                     game_id INTEGER PRIMARY KEY AUTOINCREMENT,
                     player_id INTEGER NOT NULL,
                     duration_milliseconds INTEGER NOT NULL CHECK (duration_milliseconds >= 0),
-                    result TEXT NOT NULL CHECK (result IN('WIN', 'LOSE', 'CANCELED')),
+                    result TEXT NOT NULL CHECK (result IN ('WIN', 'LOSE', 'CANCELED')),
                     number_of_turns INTEGER NOT NULL CHECK (number_of_turns >= 0),
                     started_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
                     FOREIGN KEY (player_id) REFERENCES players(player_id) ON DELETE CASCADE
