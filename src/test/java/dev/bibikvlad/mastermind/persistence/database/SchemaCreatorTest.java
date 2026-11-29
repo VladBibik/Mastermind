@@ -414,7 +414,7 @@ public class SchemaCreatorTest {
     }
 
     @Test
-    @DisplayName("Rejects unspecified entry for 'result'")
+    @DisplayName("Rejects invalid game results")
     void rejectsInvalidGameResult() throws SQLException {
         String insertGamesQuery = """
                 INSERT INTO games (player_id, duration_milliseconds, result, number_of_turns)
