@@ -429,23 +429,23 @@ public class SchemaCreatorTest {
     }
 
     private long insertPlayer() throws SQLException {
-        String sql = """
+        String insertPlayerQuery = """
                 INSERT INTO players (player_name)
                 VALUES (?)
                 """;
 
-        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (PreparedStatement statement = connection.prepareStatement(insertPlayerQuery)) {
             statement.setString(1, playerName);
             statement.executeUpdate();
         }
 
-        String selectSql = """
+        String selectPlayerQuery = """
                 SELECT player_id
                 FROM players
                 WHERE player_name = ?
                 """;
 
-        try (PreparedStatement statement = connection.prepareStatement(selectSql)) {
+        try (PreparedStatement statement = connection.prepareStatement(selectPlayerQuery)) {
             statement.setString(1, playerName);
 
             try (ResultSet resultSet = statement.executeQuery()) {
