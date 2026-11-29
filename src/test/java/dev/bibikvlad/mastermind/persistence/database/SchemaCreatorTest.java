@@ -444,6 +444,22 @@ public class SchemaCreatorTest {
         }
     }
 
+    @Test
+    @DisplayName("Rejects null value for last_selected_at column of player_last_selected table")
+    void rejectsNullValueForLastSelectedAtColumnOfPlayerLastSelectedTable() throws SQLException {
+        String insertPlayerLastSelectedQuery = """
+                INSERT INTO player_last_selected (player_id, last_selected_at)
+                VALUES (?, ?)
+                """;
+
+        try (PreparedStatement statement = connection.prepareStatement(insertPlayerLastSelectedQuery)) {
+            statement.setLong(1, insertPlayer());
+            statement.setTimestamp(2, null);
+
+            assertThrows(SQLException.class, statement::executeUpdate);
+        }
+    }
+
     private long insertPlayer() throws SQLException {
         String insertPlayerQuery = """
                 INSERT INTO players (player_name)
