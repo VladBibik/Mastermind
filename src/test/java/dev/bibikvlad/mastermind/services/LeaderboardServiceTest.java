@@ -62,4 +62,33 @@ public class LeaderboardServiceTest {
 
         verify(leaderboardRepository).getTimeLeaderboard();
     }
+
+    @Test
+    @DisplayName("Retrieves turns leaderboard")
+    void retrievesTurnsLeaderboard() {
+        List<TurnsLeaderboardEntry> expectedEntries = List.of(
+                new TurnsLeaderboardEntry("TEST_PLAYER", 2),
+                new TurnsLeaderboardEntry("TEST_PLAYER2", 4)
+        );
+
+        when(leaderboardRepository.getTurnsLeaderboard()).thenReturn(expectedEntries);
+
+        Optional<List<TurnsLeaderboardEntry>> result = leaderboardService.getTurnsLeaderboard();
+
+        assertEquals(Optional.of(expectedEntries), result);
+
+        verify(leaderboardRepository).getTurnsLeaderboard();
+    }
 }
+
+class test {
+    public static void main(String[] args) {
+        bubbleSort(getIntArray());
+    }
+
+    private static int[] getIntArray() {
+        Random random = new Random();
+        int[] numbers = new int[random.nextInt(100)];
+        for (int i = 0; i < numbers.length; i++) {
+            numbers[i] = random.nextInt(200) - 100;
+        }
