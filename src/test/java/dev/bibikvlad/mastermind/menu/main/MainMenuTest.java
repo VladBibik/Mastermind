@@ -124,10 +124,12 @@ class MainMenuTest {
     @Test
     @DisplayName("Returns game launch menu")
     void returnsGameLaunchMenu() {
+        GamesService gamesService = mock(GamesService.class);
+
         when(appContext.parser().parse()).thenReturn("1");
 
         when(appContext.services()).thenReturn(serviceContainer);
-        when(appContext.services().getGamesService()).thenReturn(mock(GamesService.class));
+        when(appContext.services().getGamesService()).thenReturn(gamesService);
 
         assertInstanceOf(GameLaunchMenu.class, mainMenu.run());
     }
@@ -135,10 +137,12 @@ class MainMenuTest {
     @Test
     @DisplayName("Returns leaderboard menu")
     void returnsLeaderboardMenu() {
+        LeaderboardService leaderboardService = mock(LeaderboardService.class);
+
         when(appContext.parser().parse()).thenReturn("2");
 
         when(appContext.services()).thenReturn(serviceContainer);
-        when(appContext.services().getLeaderboardService()).thenReturn(mock(LeaderboardService.class));
+        when(appContext.services().getLeaderboardService()).thenReturn(leaderboardService);
 
         assertInstanceOf(LeaderboardMenu.class, mainMenu.run());
     }
