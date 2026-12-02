@@ -2,6 +2,8 @@ package dev.bibikvlad.mastermind.services;
 
 import dev.bibikvlad.mastermind.model.leaderboard.MainLeaderboardEntry;
 import dev.bibikvlad.mastermind.model.leaderboard.TimeLeaderboardEntry;
+import dev.bibikvlad.mastermind.model.leaderboard.TurnsLeaderboardEntry;
+import dev.bibikvlad.mastermind.model.leaderboard.WinPercentageLeaderboardEntry;
 import dev.bibikvlad.mastermind.persistence.leaderboard.repository.LeaderboardRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -79,16 +81,24 @@ public class LeaderboardServiceTest {
 
         verify(leaderboardRepository).getTurnsLeaderboard();
     }
-}
 
-class test {
-    public static void main(String[] args) {
-        bubbleSort(getIntArray());
+    @Test
+    @DisplayName("Retrieves win percentage leaderboard")
+    void retrievesWinPercentageLeaderboard() {
+        final int MIN_NUMBER_OF_GAMES = 2;
+
+        List<WinPercentageLeaderboardEntry> expectedEntries = List.of(
+                new WinPercentageLeaderboardEntry("TEST_PLAYER", 0.2, 777L),
+                new WinPercentageLeaderboardEntry("TEST_PLAYER2", 0.4, 2L)
+        );
+
+        when(leaderboardRepository.getWinPercentageLeaderboard(MIN_NUMBER_OF_GAMES)).thenReturn(expectedEntries);
+
+        Optional<List<WinPercentageLeaderboardEntry>> result =
+                leaderboardService.getWinPercentageLeaderboard(MIN_NUMBER_OF_GAMES);
+
+        assertEquals(Optional.of(expectedEntries), result);
+
+        verify(leaderboardRepository).getWinPercentageLeaderboard(MIN_NUMBER_OF_GAMES);
     }
-
-    private static int[] getIntArray() {
-        Random random = new Random();
-        int[] numbers = new int[random.nextInt(100)];
-        for (int i = 0; i < numbers.length; i++) {
-            numbers[i] = random.nextInt(200) - 100;
-        }
+}
