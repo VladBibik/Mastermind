@@ -1,9 +1,6 @@
 package dev.bibikvlad.mastermind.services;
 
-import dev.bibikvlad.mastermind.model.leaderboard.MainLeaderboardEntry;
-import dev.bibikvlad.mastermind.model.leaderboard.TimeLeaderboardEntry;
-import dev.bibikvlad.mastermind.model.leaderboard.TurnsLeaderboardEntry;
-import dev.bibikvlad.mastermind.model.leaderboard.WinPercentageLeaderboardEntry;
+import dev.bibikvlad.mastermind.model.leaderboard.*;
 import dev.bibikvlad.mastermind.persistence.leaderboard.repository.LeaderboardRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -100,5 +97,22 @@ public class LeaderboardServiceTest {
         assertEquals(Optional.of(expectedEntries), result);
 
         verify(leaderboardRepository).getWinPercentageLeaderboard(MIN_NUMBER_OF_GAMES);
+    }
+
+    @Test
+    @DisplayName("Retrieves wins leaderboard")
+    void retrievesWinsLeaderboard() {
+        List<WinsLeaderboardEntry> expectedEntries = List.of(
+                new WinsLeaderboardEntry("TEST_PLAYER", 2),
+                new WinsLeaderboardEntry("TEST_PLAYER2", 4)
+        );
+
+        when(leaderboardRepository.getWinsLeaderboard()).thenReturn(expectedEntries);
+
+        Optional<List<WinsLeaderboardEntry>> result = leaderboardService.getWinsLeaderboard();
+
+        assertEquals(Optional.of(expectedEntries), result);
+
+        verify(leaderboardRepository).getWinsLeaderboard();
     }
 }
