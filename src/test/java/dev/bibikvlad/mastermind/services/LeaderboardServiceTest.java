@@ -173,4 +173,18 @@ public class LeaderboardServiceTest {
 
         verify(leaderboardRepository).getWinPercentageLeaderboard(minGamesPlayed);
     }
+
+    @Test
+    @DisplayName("Returns empty optional when wins leaderboard is empty")
+    void returnsEmptyOptionalWhenWinsLeaderboardIsEmpty() {
+        when(leaderboardRepository.getWinsLeaderboard())
+                .thenReturn(List.of());
+
+        Optional<List<WinsLeaderboardEntry>> result =
+                leaderboardService.getWinsLeaderboard();
+
+        assertEquals(Optional.empty(), result);
+
+        verify(leaderboardRepository).getWinsLeaderboard();
+    }
 }
