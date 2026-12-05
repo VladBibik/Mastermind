@@ -115,4 +115,18 @@ public class LeaderboardServiceTest {
 
         verify(leaderboardRepository).getWinsLeaderboard();
     }
+
+    @Test
+    @DisplayName("Returns empty optional when main leaderboard is empty")
+    void returnsEmptyOptionalWhenMainLeaderboardIsEmpty() {
+        when(leaderboardRepository.getOverallLeaderboard())
+                .thenReturn(List.of());
+
+        Optional<List<MainLeaderboardEntry>> result =
+                leaderboardService.getMainLeaderboard();
+
+        assertEquals(Optional.empty(), result);
+
+        verify(leaderboardRepository).getOverallLeaderboard();
+    }
 }
