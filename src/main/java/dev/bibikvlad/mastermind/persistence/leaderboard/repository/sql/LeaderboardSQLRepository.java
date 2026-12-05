@@ -17,8 +17,8 @@ public class LeaderboardSQLRepository implements LeaderboardRepository {
     }
 
     @Override
-    public List<MainLeaderboardEntry> getOverallLeaderboard() {
-        return leaderboardJdbcDAO.getOverallLeaderboard();
+    public List<MainLeaderboardEntry> getMainLeaderboard() {
+        return leaderboardJdbcDAO.getMainLeaderboard();
     }
 
     @Override

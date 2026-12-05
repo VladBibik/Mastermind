@@ -36,13 +36,13 @@ public class LeaderboardServiceTest {
                 new MainLeaderboardEntry("TEST_PLAYER2", 2, 222_777_777L)
         );
 
-        when(leaderboardRepository.getOverallLeaderboard()).thenReturn(expectedEntries);
+        when(leaderboardRepository.getMainLeaderboard()).thenReturn(expectedEntries);
 
         Optional<List<MainLeaderboardEntry>> result = leaderboardService.getMainLeaderboard();
 
         assertEquals(Optional.of(expectedEntries), result);
 
-        verify(leaderboardRepository).getOverallLeaderboard();
+        verify(leaderboardRepository).getMainLeaderboard();
     }
 
     @Test
@@ -119,7 +119,7 @@ public class LeaderboardServiceTest {
     @Test
     @DisplayName("Returns empty optional when main leaderboard is empty")
     void returnsEmptyOptionalWhenMainLeaderboardIsEmpty() {
-        when(leaderboardRepository.getOverallLeaderboard())
+        when(leaderboardRepository.getMainLeaderboard())
                 .thenReturn(List.of());
 
         Optional<List<MainLeaderboardEntry>> result =
@@ -127,7 +127,7 @@ public class LeaderboardServiceTest {
 
         assertEquals(Optional.empty(), result);
 
-        verify(leaderboardRepository).getOverallLeaderboard();
+        verify(leaderboardRepository).getMainLeaderboard();
     }
 
     @Test

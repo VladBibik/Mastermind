@@ -20,7 +20,7 @@ public class LeaderboardJdbcDAO implements LeaderboardDAO {
     }
 
     @Override
-    public List<MainLeaderboardEntry> getOverallLeaderboard() {
+    public List<MainLeaderboardEntry> getMainLeaderboard() {
         List<MainLeaderboardEntry> mainLeaderboardEntries = new ArrayList<>();
         String getMainLeaderboardQuery = """
                 SELECT PLAYER.player_name, GAME.number_of_turns, GAME.duration_milliseconds

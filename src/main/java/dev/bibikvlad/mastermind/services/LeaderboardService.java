@@ -14,7 +14,7 @@ public class LeaderboardService {
     }
 
     public Optional<List<MainLeaderboardEntry>> getMainLeaderboard() {
-        List<MainLeaderboardEntry> mainLeaderboardEntries = leaderboardRepository.getOverallLeaderboard();
+        List<MainLeaderboardEntry> mainLeaderboardEntries = leaderboardRepository.getMainLeaderboard();
 
         if (mainLeaderboardEntries.isEmpty()) {
             return Optional.empty();
