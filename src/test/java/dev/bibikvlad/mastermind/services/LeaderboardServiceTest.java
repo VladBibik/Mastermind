@@ -129,4 +129,18 @@ public class LeaderboardServiceTest {
 
         verify(leaderboardRepository).getOverallLeaderboard();
     }
+
+    @Test
+    @DisplayName("Returns empty optional when time leaderboard is empty")
+    void returnsEmptyOptionalWhenTimeLeaderboardIsEmpty() {
+        when(leaderboardRepository.getTimeLeaderboard())
+                .thenReturn(List.of());
+
+        Optional<List<TimeLeaderboardEntry>> result =
+                leaderboardService.getTimeLeaderboard();
+
+        assertEquals(Optional.empty(), result);
+
+        verify(leaderboardRepository).getTimeLeaderboard();
+    }
 }
