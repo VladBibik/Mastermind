@@ -161,17 +161,17 @@ public class LeaderboardServiceTest {
     @Test
     @DisplayName("Returns empty optional when win percentage leaderboard is empty")
     void returnsEmptyOptionalWhenWinPercentageLeaderboardIsEmpty() {
-        int minGamesPlayed = 2;
+        final int MIN_NUMBER_OF_GAMES = 2;
 
-        when(leaderboardRepository.getWinPercentageLeaderboard(minGamesPlayed))
+        when(leaderboardRepository.getWinPercentageLeaderboard(MIN_NUMBER_OF_GAMES))
                 .thenReturn(List.of());
 
         Optional<List<WinPercentageLeaderboardEntry>> result =
-                leaderboardService.getWinPercentageLeaderboard(minGamesPlayed);
+                leaderboardService.getWinPercentageLeaderboard(MIN_NUMBER_OF_GAMES);
 
         assertEquals(Optional.empty(), result);
 
-        verify(leaderboardRepository).getWinPercentageLeaderboard(minGamesPlayed);
+        verify(leaderboardRepository).getWinPercentageLeaderboard(MIN_NUMBER_OF_GAMES);
     }
 
     @Test
