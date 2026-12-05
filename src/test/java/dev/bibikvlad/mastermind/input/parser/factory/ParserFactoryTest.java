@@ -9,14 +9,14 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 
 public class ParserFactoryTest {
     @Test
-    @DisplayName("Returns configured Windows console input parser when nativeConsoleAvailable parameter is true")
-    void returnsConfiguredWindowsConsoleInputParser() {
+    @DisplayName("Returns WindowsConsoleInputParser when native console is available")
+    void returnsWindowsConsoleInputParserWhenNativeConsoleIsAvailable() {
         assertInstanceOf(WindowsConsoleInputParser.class, ParserFactory.create(true));
     }
 
     @Test
-    @DisplayName("Returns configured console input parser when nativeConsoleAvailable parameter is false")
-    void returnsConsoleInputParserWhenNativeConsoleAvailableIsFalse() {
+    @DisplayName("Returns ConsoleInputParser when native console is unavailable")
+    void returnsConsoleInputParserWhenNativeConsoleIsUnavailable() {
         assertInstanceOf(ConsoleInputParser.class, ParserFactory.create(false));
     }
 }
