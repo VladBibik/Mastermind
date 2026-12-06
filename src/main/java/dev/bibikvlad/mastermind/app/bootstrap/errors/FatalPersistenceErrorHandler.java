@@ -12,7 +12,7 @@ public class FatalPersistenceErrorHandler {
     }
 
     public void handle(PersistenceException exception) {
-        String EXCEPTION_MESSAGE = "Problem with the database occurred. " +
+        final String EXCEPTION_MESSAGE = "Problem with the database occurred. " +
                 "Please check your environment and try again later";
 
         printer.printMessage(EXCEPTION_MESSAGE + "\n" + exception.getMessage());
