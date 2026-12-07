@@ -4,6 +4,8 @@ import dev.bibikvlad.mastermind.app.printer.Printer;
 import dev.bibikvlad.mastermind.exceptions.PersistenceException;
 
 public class FatalPersistenceErrorHandler {
+    private static final String EXCEPTION_MESSAGE = "Problem with the database occurred. " +
+            "Please check your environment and try again later";
 
     private final Printer printer;
 
@@ -12,9 +14,6 @@ public class FatalPersistenceErrorHandler {
     }
 
     public void handle(PersistenceException exception) {
-        final String EXCEPTION_MESSAGE = "Problem with the database occurred. " +
-                "Please check your environment and try again later";
-
         printer.printMessage(EXCEPTION_MESSAGE + "\n" + exception.getMessage());
 
         System.exit(1);
