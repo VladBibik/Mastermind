@@ -1,13 +1,20 @@
 package dev.bibikvlad.mastermind.app.game;
 
 import dev.bibikvlad.mastermind.game.MastermindConsoleGame;
+import dev.bibikvlad.mastermind.game.data.GameData;
 import dev.bibikvlad.mastermind.game.data.GameOutcome;
 import dev.bibikvlad.mastermind.game.data.GameResult;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
 
+@ExtendWith(MockitoExtension.class)
 public class TimedGameRunnerTest {
     private static final int TURNS_PLAYED = 7;
 
@@ -17,5 +24,15 @@ public class TimedGameRunnerTest {
     @BeforeEach
     void setUp() {
         when(game.play()).thenReturn(new GameOutcome(TURNS_PLAYED, GameResult.WIN));
+    }
+
+    @Test
+    @DisplayName("Launch should return GameData with the correct outcome")
+    void launchShouldReturnGameDataWithCorrectOutcome() {
+        GameOutcome expectedOutcome = new GameOutcome(TURNS_PLAYED, GameResult.WIN);
+
+        GameData gameData = TimedGameRunner.launch(game);
+
+        assertEquals(expectedOutcome, gameData.gameOutcome());
     }
 }
