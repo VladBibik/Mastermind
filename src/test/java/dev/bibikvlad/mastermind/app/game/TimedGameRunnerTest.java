@@ -12,6 +12,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -35,5 +36,13 @@ public class TimedGameRunnerTest {
         GameData gameData = TimedGameRunner.launch(game);
 
         assertEquals(expectedOutcome, gameData.gameOutcome());
+    }
+
+    @Test
+    @DisplayName("Launch should return a non-negative game duration")
+    void launchShouldReturnNonNegativeGameDuration() {
+        GameData gameData = TimedGameRunner.launch(game);
+
+        assertTrue(gameData.gameDuration() >= 0);
     }
 }
