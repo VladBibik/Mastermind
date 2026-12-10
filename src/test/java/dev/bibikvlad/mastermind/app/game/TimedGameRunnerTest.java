@@ -21,16 +21,17 @@ public class TimedGameRunnerTest {
     @Mock
     private MastermindConsoleGame game;
 
+    private GameOutcome expectedOutcome;
+
     @BeforeEach
     void setUp() {
+        expectedOutcome = new GameOutcome(TURNS_PLAYED, GameResult.WIN);
         when(game.play()).thenReturn(new GameOutcome(TURNS_PLAYED, GameResult.WIN));
     }
 
     @Test
     @DisplayName("Launch should return GameData with the correct outcome")
     void launchShouldReturnGameDataWithCorrectOutcome() {
-        GameOutcome expectedOutcome = new GameOutcome(TURNS_PLAYED, GameResult.WIN);
-
         GameData gameData = TimedGameRunner.launch(game);
 
         assertEquals(expectedOutcome, gameData.gameOutcome());
