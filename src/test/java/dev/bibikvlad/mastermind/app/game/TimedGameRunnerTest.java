@@ -13,7 +13,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class TimedGameRunnerTest {
@@ -44,5 +44,13 @@ public class TimedGameRunnerTest {
         GameData gameData = TimedGameRunner.launch(game);
 
         assertTrue(gameData.gameDuration() >= 0);
+    }
+
+    @Test
+    @DisplayName("Launch should call game play once")
+    void launchShouldCallGamePlayOnce() {
+        TimedGameRunner.launch(game);
+
+        verify(game, times(1)).play();
     }
 }
