@@ -29,13 +29,13 @@ public class MainLeaderboardEntryMapperTest {
 
     @Test
     @DisplayName("Map returns instance of MainLeaderboardEntry")
-    void mapReturnsInstanceOfMainLeaderboardEntry() throws SQLException {
+    void mapReturnsMainLeaderboardEntry() throws SQLException {
         assertInstanceOf(MainLeaderboardEntry.class, MainLeaderboardEntryMapper.map(resultSet));
     }
 
     @Test
     @DisplayName("Correctly maps values of ResultSet to the MainLeaderboardEntry")
-    void correctlyMapsValuesOfResultSetToMainLeaderboardEntry() throws SQLException {
+    void mapMapsResultSetValuesCorrectly() throws SQLException {
         MainLeaderboardEntry result = MainLeaderboardEntryMapper.map(resultSet);
 
         assertEquals("PLAYER_NAME", result.playerName());
