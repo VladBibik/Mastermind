@@ -6,6 +6,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class MainLeaderboardEntryMapper {
+
+    private MainLeaderboardEntryMapper() {
+        throw new AssertionError("MainLeaderboardEntryMapper cannot be instantiated");
+    }
+
     public static MainLeaderboardEntry map(ResultSet resultSet) throws SQLException {
         return new MainLeaderboardEntry(
                 resultSet.getString("player_name"),
