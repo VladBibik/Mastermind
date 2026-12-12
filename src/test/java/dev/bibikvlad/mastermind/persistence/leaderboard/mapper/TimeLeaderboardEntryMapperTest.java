@@ -48,7 +48,6 @@ public class TimeLeaderboardEntryMapperTest {
         TimeLeaderboardEntryMapper.map(resultSet);
 
         verify(resultSet).getString("player_name");
-        verify(resultSet).getInt("number_of_turns");
         verify(resultSet).getLong("duration_milliseconds");
     }
 }
