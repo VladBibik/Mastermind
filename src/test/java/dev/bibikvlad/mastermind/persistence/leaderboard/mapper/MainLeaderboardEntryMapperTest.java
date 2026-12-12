@@ -13,6 +13,7 @@ import java.sql.SQLException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -41,5 +42,15 @@ public class MainLeaderboardEntryMapperTest {
         assertEquals("PLAYER_NAME", result.playerName());
         assertEquals(7, result.numberOfTurns());
         assertEquals(777_777_777L, result.gameDuration());
+    }
+
+    @Test
+    @DisplayName("Reads expected columns from ResultSet")
+    void mapReadsExpectedColumnsFromResultSet() throws SQLException {
+        MainLeaderboardEntryMapper.map(resultSet);
+
+        verify(resultSet).getString("player_name");
+        verify(resultSet).getInt("number_of_turns");
+        verify(resultSet).getLong("duration_milliseconds");
     }
 }
