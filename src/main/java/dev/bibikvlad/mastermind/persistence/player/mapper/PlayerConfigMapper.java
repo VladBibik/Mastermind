@@ -9,6 +9,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class PlayerConfigMapper {
+
+    private PlayerConfigMapper() {
+        throw new AssertionError("PlayerConfigMapper cannot be instantiated");
+    }
+
     public static PlayerConfig map(ResultSet resultSet) throws SQLException {
         return new PlayerConfig(LocalizationType.valueOf(
                 resultSet.getString("language")),
