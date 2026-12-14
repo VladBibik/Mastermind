@@ -10,6 +10,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class GameMapper {
+
+    private GameMapper() {
+        throw new AssertionError("GameMapper cannot be instantiated");
+    }
+
     public static Game map(ResultSet resultSet) throws SQLException {
         return new Game(
                 resultSet.getLong("game_id"),
