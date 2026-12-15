@@ -8,6 +8,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class PlayerMapper {
+
+    private PlayerMapper() {
+        throw new AssertionError("PlayerMapper cannot be instantiated");
+    }
+
     public static Player map(ResultSet resultSet) throws SQLException {
         PlayerConfig playerConfig = PlayerConfigMapper.map(resultSet);
 
