@@ -7,6 +7,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class PlayerStatisticsMapper {
+
+    public PlayerStatisticsMapper() {
+        throw new AssertionError("PlayerStatisticsMapper cannot be instantiated");
+    }
+
     public static PlayerStatistics map(ResultSet resultSet) throws SQLException {
         return new PlayerStatistics(
                 resultSet.getLong("game_count"),
