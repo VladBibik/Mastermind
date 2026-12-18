@@ -1,12 +1,23 @@
 package dev.bibikvlad.mastermind.services;
 
+import dev.bibikvlad.mastermind.localization.config.LocalizationType;
+import dev.bibikvlad.mastermind.model.player.Player;
+import dev.bibikvlad.mastermind.model.player.PlayerConfig;
 import dev.bibikvlad.mastermind.persistence.player.repository.PlayerConfigRepository;
 import dev.bibikvlad.mastermind.persistence.player.repository.PlayerLastSelectedRepository;
 import dev.bibikvlad.mastermind.persistence.player.repository.PlayerRepository;
+import dev.bibikvlad.utils.DefaultLogoColorsBundle;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 public class PlayerServiceTest {
@@ -24,5 +35,30 @@ public class PlayerServiceTest {
     @BeforeEach
     void setUp() {
         playerService = new PlayerService(playerRepository, playerConfigRepository, playerLastSelectedRepository);
+    }
+
+    @Test
+    @DisplayName("Saves a new player by provided name and locale")
+    void savesNewPlayerByProvidedNameAndLocale() {
+        String newName = "NEW_PLAYER_NAME";
+        LocalizationType localizationType = LocalizationType.ENGLISH;
+
+        Player expectedPlayer = new Player(
+                newName,
+                new PlayerConfig(
+                        localizationType,
+                        DefaultLogoColorsBundle.INSTANCE
+                )
+        );
+
+        when(playerRepository.existsByName(newName)).thenReturn(false);
+        when(playerRepository.save(any(Player.class))).thenReturn(expectedPlayer);
+
+        Player actualPlayer = playerService.createPlayer(newName, localizationType);
+
+        assertEquals(expectedPlayer, actualPlayer);
+
+        verify(playerRepository).existsByName(newName);
+        verify(playerRepository).save(any(Player.class));
     }
 }
