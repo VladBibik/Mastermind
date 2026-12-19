@@ -14,6 +14,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
@@ -60,5 +63,25 @@ public class PlayerServiceTest {
 
         verify(playerRepository).existsByName(newName);
         verify(playerRepository).save(any(Player.class));
+    }
+
+    @Test
+    @DisplayName("Returns all saved players")
+    void returnsAllPlayers() {
+        PlayerConfig playerConfig = new PlayerConfig(LocalizationType.ENGLISH, DefaultLogoColorsBundle.INSTANCE);
+
+        List<Player> expectedPlayers = List.of(
+                new Player(1L, "PLAYER_NAME_1", LocalDateTime.now(), playerConfig),
+                new Player(2L, "PLAYER_NAME_2", LocalDateTime.now(), playerConfig),
+                new Player(3L, "PLAYER_NAME_3", LocalDateTime.now(), playerConfig)
+        );
+
+        when(playerRepository.findAll()).thenReturn(expectedPlayers);
+
+        List<Player> actualPlayers = playerService.getAllPlayers();
+
+        assertEquals(expectedPlayers, actualPlayers);
+
+        verify(playerRepository).findAll();
     }
 }
