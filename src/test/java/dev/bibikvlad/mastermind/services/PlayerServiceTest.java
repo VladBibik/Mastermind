@@ -216,9 +216,11 @@ public class PlayerServiceTest {
     void throwsExceptionOnSamePlayerName() {
         long playerId = 1L;
         String playerName = "PLAYER_NAME";
+        LocalizationType localizationType = LocalizationType.ENGLISH;
 
         when(playerRepository.existsByName(playerName)).thenReturn(true);
 
         assertThrows(PlayerAlreadyExistException.class, () -> playerService.updatePlayerName(playerId, playerName));
+        assertThrows(PlayerAlreadyExistException.class, () -> playerService.createPlayer(playerName, localizationType));
     }
 }
