@@ -124,4 +124,17 @@ public class PlayerServiceTest {
 
         verify(playerRepository).updatePlayerName(playerId, updatedName);
     }
+
+    @Test
+    @DisplayName("Updates player locale by provided ID and new locale type")
+    void updatePlayerLocaleByProvidedIdAndNewLocaleType() {
+        long playerId = 1L;
+        LocalizationType newLocaleType = LocalizationType.RUSSIAN;
+
+        when(playerConfigRepository.updateLocalization(playerId, newLocaleType)).thenReturn(true);
+
+        playerService.updatePlayerLocale(playerId, newLocaleType);
+
+        verify(playerConfigRepository).updateLocalization(playerId, newLocaleType);
+    }
 }
