@@ -163,4 +163,14 @@ public class PlayerServiceTest {
 
         verify(playerLastSelectedRepository).saveOrUpdate(playerId);
     }
+
+    @Test
+    @DisplayName("Deletes player by player ID")
+    void deletesPlayerByPlayerId() {
+        long playerId = 1L;
+
+        playerService.deletePlayer(playerId);
+
+        verify(playerRepository).deleteById(playerId);
+    }
 }
