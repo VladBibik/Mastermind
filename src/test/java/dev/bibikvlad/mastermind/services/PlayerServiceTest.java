@@ -202,4 +202,12 @@ public class PlayerServiceTest {
 
         assertTrue(playerService.isMultiplePlayersRegistered());
     }
+
+    @Test
+    @DisplayName("Checks if a player is in Compatibility mode")
+    void checksIfPlayerIsInCompatibilityMode() {
+        LocalizationType expectedLocalizationType = LocalizationType.COMPATIBILITY;
+
+        assertTrue(playerService.isInCompatibilityMode(expectedLocalizationType));
+    }
 }
