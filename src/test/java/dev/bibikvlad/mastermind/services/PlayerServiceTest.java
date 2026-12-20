@@ -16,6 +16,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
@@ -83,5 +84,30 @@ public class PlayerServiceTest {
         assertEquals(expectedPlayers, actualPlayers);
 
         verify(playerRepository).findAll();
+    }
+
+    @Test
+    @DisplayName("Loads last selected player")
+    void loadsLastSelectedPlayer() {
+        String newName = "NEW_PLAYER_NAME";
+        LocalizationType localizationType = LocalizationType.ENGLISH;
+
+        Player player = new Player(
+                newName,
+                new PlayerConfig(
+                        localizationType,
+                        DefaultLogoColorsBundle.INSTANCE
+                )
+        );
+
+        Optional<Player> expectedPlayer = Optional.of(player);
+
+        when(playerLastSelectedRepository.getLastSelectedPlayer()).thenReturn(expectedPlayer);
+
+        Optional<Player> actualPlayer = playerService.loadLastSelectedPlayer();
+
+        assertEquals(expectedPlayer, actualPlayer);
+
+        verify(playerLastSelectedRepository).getLastSelectedPlayer();
     }
 }
