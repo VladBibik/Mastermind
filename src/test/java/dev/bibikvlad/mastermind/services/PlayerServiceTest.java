@@ -1,5 +1,6 @@
 package dev.bibikvlad.mastermind.services;
 
+import dev.bibikvlad.mastermind.exceptions.PlayerAlreadyExistException;
 import dev.bibikvlad.mastermind.localization.config.LocalizationType;
 import dev.bibikvlad.mastermind.model.logo.LogoColorsBundle;
 import dev.bibikvlad.mastermind.model.player.Player;
@@ -19,8 +20,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -209,5 +209,16 @@ public class PlayerServiceTest {
         LocalizationType expectedLocalizationType = LocalizationType.COMPATIBILITY;
 
         assertTrue(playerService.isInCompatibilityMode(expectedLocalizationType));
+    }
+
+    @Test
+    @DisplayName("Throws PlayerAlreadyExistException when player with provided name already exists")
+    void throwsExceptionOnSamePlayerName() {
+        long playerId = 1L;
+        String playerName = "PLAYER_NAME";
+
+        when(playerRepository.existsByName(playerName)).thenReturn(true);
+
+        assertThrows(PlayerAlreadyExistException.class, () -> playerService.updatePlayerName(playerId, playerName));
     }
 }
