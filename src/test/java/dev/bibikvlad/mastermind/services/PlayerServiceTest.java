@@ -173,4 +173,14 @@ public class PlayerServiceTest {
 
         verify(playerRepository).deleteById(playerId);
     }
+
+    @Test
+    @DisplayName("Turns compatability mode on")
+    void turnsCompatabilityModeOn() {
+        long playerId = 1L;
+
+        playerService.turnCompatibilityOn(playerId);
+
+        verify(playerConfigRepository).updateLocalization(playerId, LocalizationType.COMPATIBILITY);
+    }
 }
