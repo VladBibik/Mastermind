@@ -151,4 +151,16 @@ public class PlayerServiceTest {
 
         verify(playerConfigRepository).updateLogoColors(playerId, newLogoColorsBundle);
     }
+
+    @Test
+    @DisplayName("Updates last selected player by player ID")
+    void updatesLastSelectedPlayerByPlayerId() {
+        long playerId = 1L;
+
+        when(playerLastSelectedRepository.saveOrUpdate(playerId)).thenReturn(true);
+
+        playerService.updateLastSelectedPlayer(playerId);
+
+        verify(playerLastSelectedRepository).saveOrUpdate(playerId);
+    }
 }
