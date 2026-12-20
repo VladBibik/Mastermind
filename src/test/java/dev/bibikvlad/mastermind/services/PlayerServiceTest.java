@@ -183,4 +183,14 @@ public class PlayerServiceTest {
 
         verify(playerConfigRepository).updateLocalization(playerId, LocalizationType.COMPATIBILITY);
     }
+
+    @Test
+    @DisplayName("Turns compatability mode off")
+    void turnsCompatabilityModeOff() {
+        long playerId = 1L;
+
+        playerService.turnCompatibilityOff(playerId);
+
+        verify(playerConfigRepository).updateLocalization(playerId, LocalizationType.ENGLISH);
+    }
 }
