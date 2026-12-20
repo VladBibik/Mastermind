@@ -110,4 +110,18 @@ public class PlayerServiceTest {
 
         verify(playerLastSelectedRepository).getLastSelectedPlayer();
     }
+
+    @Test
+    @DisplayName("Updates name by provided ID and new name string")
+    void updatesNameByProvidedIdAndNewName() {
+        long playerId = 1L;
+        String updatedName = "NEW_PLAYER_NAME";
+
+        when(playerRepository.existsByName(updatedName)).thenReturn(false);
+        when(playerRepository.updatePlayerName(playerId, updatedName)).thenReturn(true);
+
+        playerService.updatePlayerName(playerId, updatedName);
+
+        verify(playerRepository).updatePlayerName(playerId, updatedName);
+    }
 }
