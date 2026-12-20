@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -192,5 +193,13 @@ public class PlayerServiceTest {
         playerService.turnCompatibilityOff(playerId);
 
         verify(playerConfigRepository).updateLocalization(playerId, LocalizationType.ENGLISH);
+    }
+
+    @Test
+    @DisplayName("Checks if there are multiple player entries in the database")
+    void checksIfMultiplePlayerEntitiesRegistered() {
+        when(playerRepository.count()).thenReturn(5);
+
+        assertTrue(playerService.isMultiplePlayersRegistered());
     }
 }
