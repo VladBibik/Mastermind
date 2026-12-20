@@ -1,6 +1,7 @@
 package dev.bibikvlad.mastermind.services;
 
 import dev.bibikvlad.mastermind.localization.config.LocalizationType;
+import dev.bibikvlad.mastermind.model.logo.LogoColorsBundle;
 import dev.bibikvlad.mastermind.model.player.Player;
 import dev.bibikvlad.mastermind.model.player.PlayerConfig;
 import dev.bibikvlad.mastermind.persistence.player.repository.PlayerConfigRepository;
@@ -136,5 +137,18 @@ public class PlayerServiceTest {
         playerService.updatePlayerLocale(playerId, newLocaleType);
 
         verify(playerConfigRepository).updateLocalization(playerId, newLocaleType);
+    }
+
+    @Test
+    @DisplayName("Updates player logo colors bundle by provided ID and new logo color bundle")
+    void updatePlayerLogoColorBundleByProvidedIdAndNewLogoColorBundle() {
+        long playerId = 1L;
+        LogoColorsBundle newLogoColorsBundle = DefaultLogoColorsBundle.INSTANCE;
+
+        when(playerConfigRepository.updateLogoColors(playerId, newLogoColorsBundle)).thenReturn(true);
+
+        playerService.updateLogoColors(playerId, newLogoColorsBundle);
+
+        verify(playerConfigRepository).updateLogoColors(playerId, newLogoColorsBundle);
     }
 }
