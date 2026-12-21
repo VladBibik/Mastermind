@@ -62,7 +62,7 @@ public class PlayerServiceTest {
 
         Player actualPlayer = playerService.createPlayer(newName, localizationType);
 
-        assertEquals(expectedPlayer, actualPlayer);
+        assertSame(expectedPlayer, actualPlayer);
 
         verify(playerRepository).existsByName(newName);
         verify(playerRepository).save(any(Player.class));
