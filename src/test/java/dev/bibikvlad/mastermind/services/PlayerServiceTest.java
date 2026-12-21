@@ -22,8 +22,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 public class PlayerServiceTest {
@@ -222,5 +221,7 @@ public class PlayerServiceTest {
 
         assertThrows(PlayerAlreadyExistException.class, () -> playerService.updatePlayerName(playerId, playerName));
         assertThrows(PlayerAlreadyExistException.class, () -> playerService.createPlayer(playerName, localizationType));
+
+        verify(playerRepository, never()).save(any(Player.class));
     }
 }
