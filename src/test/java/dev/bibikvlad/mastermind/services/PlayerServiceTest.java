@@ -224,4 +224,16 @@ public class PlayerServiceTest {
 
         verify(playerRepository, never()).save(any(Player.class));
     }
+
+    @Test
+    @DisplayName("Returns empty when no last selected player exists")
+    void returnsEmptyWhenNoLastSelectedPlayerExists() {
+        when(playerLastSelectedRepository.getLastSelectedPlayer()).thenReturn(Optional.empty());
+
+        Optional<Player> actualPlayer = playerService.loadLastSelectedPlayer();
+
+        assertTrue(actualPlayer.isEmpty());
+
+        verify(playerLastSelectedRepository).getLastSelectedPlayer();
+    }
 }
