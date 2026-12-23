@@ -236,4 +236,20 @@ public class PlayerServiceTest {
 
         verify(playerLastSelectedRepository).getLastSelectedPlayer();
     }
+
+    @Test
+    @DisplayName("Does not update player name when name already exists")
+    void doesNotUpdatePlayerNameWhenNameAlreadyExists() {
+        long playerId = 1L;
+        String playerName = "PLAYER_NAME";
+
+        when(playerRepository.existsByName(playerName)).thenReturn(true);
+
+        assertThrows(
+                PlayerAlreadyExistException.class,
+                () -> playerService.updatePlayerName(playerId, playerName)
+        );
+
+        verify(playerRepository, never()).updatePlayerName(anyLong(), anyString());
+    }
 }
