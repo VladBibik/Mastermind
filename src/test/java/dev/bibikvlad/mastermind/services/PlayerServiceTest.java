@@ -252,4 +252,17 @@ public class PlayerServiceTest {
 
         verify(playerRepository, never()).updatePlayerName(anyLong(), anyString());
     }
+
+    @Test
+    @DisplayName("Turns compatibility mode on")
+    void turnsCompatibilityModeOn() {
+        long playerId = 1L;
+        LocalizationType expectedLocalizationType = LocalizationType.COMPATIBILITY;
+
+        LocalizationType actualLocalizationType = playerService.turnCompatibilityOn(playerId);
+
+        assertEquals(expectedLocalizationType, actualLocalizationType);
+
+        verify(playerConfigRepository).updateLocalization(playerId, expectedLocalizationType);
+    }
 }
