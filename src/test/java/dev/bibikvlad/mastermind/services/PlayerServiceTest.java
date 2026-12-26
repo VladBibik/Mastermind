@@ -71,7 +71,7 @@ class PlayerServiceTest {
     @DisplayName("Returns all saved players")
     void returnsAllPlayers() {
         PlayerConfig playerConfig = new PlayerConfig(LocalizationType.ENGLISH, DefaultLogoColorsBundle.INSTANCE);
-        LocalDateTime currentTime = LocalDateTime.now();
+        LocalDateTime currentTime = LocalDateTime.of(2026, 1, 1, 12, 0);
 
         List<Player> expectedPlayers = List.of(
                 new Player(1L, "PLAYER_NAME_1", currentTime, playerConfig),
