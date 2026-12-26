@@ -265,4 +265,12 @@ public class PlayerServiceTest {
 
         verify(playerConfigRepository).updateLocalization(playerId, expectedLocalizationType);
     }
+
+    @Test
+    @DisplayName("Returns false when only one player is registered")
+    void returnsFalseWhenOnePlayerIsRegistered() {
+        when(playerRepository.count()).thenReturn(1);
+
+        assertFalse(playerService.isMultiplePlayersRegistered());
+    }
 }
