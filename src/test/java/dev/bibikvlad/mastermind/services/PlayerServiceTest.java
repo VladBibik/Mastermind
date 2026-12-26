@@ -288,4 +288,10 @@ public class PlayerServiceTest {
         assertFalse(playerService.isInCompatibilityMode(LocalizationType.ENGLISH));
         assertFalse(playerService.isInCompatibilityMode(LocalizationType.RUSSIAN));
     }
+
+    @Test
+    @DisplayName("Returns false when localization type is null")
+    void returnsFalseWhenLocalizationTypeIsNull() {
+        assertFalse(playerService.isInCompatibilityMode(null));
+    }
 }
