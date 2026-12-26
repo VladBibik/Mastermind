@@ -130,20 +130,18 @@ class PlayerServiceTest {
     @DisplayName("Updates player locale by player ID")
     void updatesPlayerLocaleById() {
         long playerId = 1L;
-        LocalizationType newLocaleType = LocalizationType.RUSSIAN;
+        LocalizationType localizationType = LocalizationType.RUSSIAN;
 
-        playerService.updatePlayerLocale(playerId, newLocaleType);
+        playerService.updatePlayerLocale(playerId, localizationType);
 
-        verify(playerConfigRepository).updateLocalization(playerId, newLocaleType);
+        verify(playerConfigRepository).updateLocalization(playerId, localizationType);
     }
 
     @Test
-    @DisplayName("Updates player logo colors bundle by provided ID and new logo color bundle")
-    void updatePlayerLogoColorBundleByProvidedIdAndNewLogoColorBundle() {
+    @DisplayName("Updates player logo colors by player ID")
+    void updatesPlayerLogoColorsById() {
         long playerId = 1L;
         LogoColorsBundle newLogoColorsBundle = DefaultLogoColorsBundle.INSTANCE;
-
-        when(playerConfigRepository.updateLogoColors(playerId, newLogoColorsBundle)).thenReturn(true);
 
         playerService.updateLogoColors(playerId, newLogoColorsBundle);
 
