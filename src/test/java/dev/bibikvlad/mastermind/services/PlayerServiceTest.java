@@ -196,14 +196,25 @@ class PlayerServiceTest {
 
     @Test
     @DisplayName("Throws PlayerAlreadyExistException when player with provided name already exists")
-    void throwsExceptionOnSamePlayerName() {
+    void throwsExceptionWhenUpdatingPlayerNameToExistingName() {
         long playerId = 1L;
+        String playerName = "PLAYER_NAME";
+
+        when(playerRepository.existsByName(playerName)).thenReturn(true);
+
+        assertThrows(PlayerAlreadyExistException.class, () -> playerService.updatePlayerName(playerId, playerName));
+
+        verify(playerRepository, never()).save(any(Player.class));
+    }
+
+    @Test
+    @DisplayName("Throws PlayerAlreadyExistException when player with provided name already exists")
+    void throwsExceptionWhenCreatingPlayerWithExistingName() {
         String playerName = "PLAYER_NAME";
         LocalizationType localizationType = LocalizationType.ENGLISH;
 
         when(playerRepository.existsByName(playerName)).thenReturn(true);
 
-        assertThrows(PlayerAlreadyExistException.class, () -> playerService.updatePlayerName(playerId, playerName));
         assertThrows(PlayerAlreadyExistException.class, () -> playerService.createPlayer(playerName, localizationType));
 
         verify(playerRepository, never()).save(any(Player.class));
