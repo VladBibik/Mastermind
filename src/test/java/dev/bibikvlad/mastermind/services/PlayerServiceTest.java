@@ -187,8 +187,8 @@ class PlayerServiceTest {
     }
 
     @Test
-    @DisplayName("Checks if a player is in Compatibility mode")
-    void checksIfPlayerIsInCompatibilityMode() {
+    @DisplayName("Returns true when localization type is COMPATIBILITY")
+    void returnsTrueWhenPlayerIsInCompatibilityMode() {
         LocalizationType expectedLocalizationType = LocalizationType.COMPATIBILITY;
 
         assertTrue(playerService.isInCompatibilityMode(expectedLocalizationType));
