@@ -153,8 +153,6 @@ class PlayerServiceTest {
     void updatesLastSelectedPlayerByPlayerId() {
         long playerId = 1L;
 
-        when(playerLastSelectedRepository.saveOrUpdate(playerId)).thenReturn(true);
-
         playerService.updateLastSelectedPlayer(playerId);
 
         verify(playerLastSelectedRepository).saveOrUpdate(playerId);
