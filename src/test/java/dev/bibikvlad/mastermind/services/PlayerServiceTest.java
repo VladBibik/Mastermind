@@ -114,13 +114,12 @@ class PlayerServiceTest {
     }
 
     @Test
-    @DisplayName("Updates name by provided ID and new name string")
-    void updatesNameByProvidedIdAndNewName() {
+    @DisplayName("Updates player name by player ID")
+    void updatesPlayerNameById() {
         long playerId = 1L;
         String updatedName = "NEW_PLAYER_NAME";
 
         when(playerRepository.existsByName(updatedName)).thenReturn(false);
-        when(playerRepository.updatePlayerName(playerId, updatedName)).thenReturn(true);
 
         playerService.updatePlayerName(playerId, updatedName);
 
