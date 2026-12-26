@@ -281,4 +281,11 @@ public class PlayerServiceTest {
 
         assertFalse(playerService.isMultiplePlayersRegistered());
     }
+
+    @Test
+    @DisplayName("Returns false when player is not in compatibility mode")
+    void returnsFalseWhenPlayerIsNotInCompatibilityMode() {
+        assertFalse(playerService.isInCompatibilityMode(LocalizationType.ENGLISH));
+        assertFalse(playerService.isInCompatibilityMode(LocalizationType.RUSSIAN));
+    }
 }
