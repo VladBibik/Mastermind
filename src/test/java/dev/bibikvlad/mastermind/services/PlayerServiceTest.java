@@ -71,11 +71,12 @@ class PlayerServiceTest {
     @DisplayName("Returns all saved players")
     void returnsAllPlayers() {
         PlayerConfig playerConfig = new PlayerConfig(LocalizationType.ENGLISH, DefaultLogoColorsBundle.INSTANCE);
+        LocalDateTime currentTime = LocalDateTime.now();
 
         List<Player> expectedPlayers = List.of(
-                new Player(1L, "PLAYER_NAME_1", LocalDateTime.now(), playerConfig),
-                new Player(2L, "PLAYER_NAME_2", LocalDateTime.now(), playerConfig),
-                new Player(3L, "PLAYER_NAME_3", LocalDateTime.now(), playerConfig)
+                new Player(1L, "PLAYER_NAME_1", currentTime, playerConfig),
+                new Player(2L, "PLAYER_NAME_2", currentTime, playerConfig),
+                new Player(3L, "PLAYER_NAME_3", currentTime, playerConfig)
         );
 
         when(playerRepository.findAll()).thenReturn(expectedPlayers);
