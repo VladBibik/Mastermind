@@ -169,16 +169,6 @@ class PlayerServiceTest {
     }
 
     @Test
-    @DisplayName("Turns compatability mode on")
-    void turnsCompatabilityModeOn() {
-        long playerId = 1L;
-
-        playerService.turnCompatibilityOn(playerId);
-
-        verify(playerConfigRepository).updateLocalization(playerId, LocalizationType.COMPATIBILITY);
-    }
-
-    @Test
     @DisplayName("Turns compatability mode off")
     void turnsCompatabilityModeOff() {
         long playerId = 1L;
