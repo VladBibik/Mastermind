@@ -127,12 +127,10 @@ class PlayerServiceTest {
     }
 
     @Test
-    @DisplayName("Updates player locale by provided ID and new locale type")
-    void updatePlayerLocaleByProvidedIdAndNewLocaleType() {
+    @DisplayName("Updates player locale by player ID")
+    void updatesPlayerLocaleById() {
         long playerId = 1L;
         LocalizationType newLocaleType = LocalizationType.RUSSIAN;
-
-        when(playerConfigRepository.updateLocalization(playerId, newLocaleType)).thenReturn(true);
 
         playerService.updatePlayerLocale(playerId, newLocaleType);
 
