@@ -179,8 +179,8 @@ class PlayerServiceTest {
     }
 
     @Test
-    @DisplayName("Checks if there are multiple player entries in the database")
-    void checksIfMultiplePlayerEntitiesRegistered() {
+    @DisplayName("Returns true when multiple players are registered")
+    void returnsTrueWhenMultiplePlayersAreRegistered() {
         when(playerRepository.count()).thenReturn(5);
 
         assertTrue(playerService.isMultiplePlayersRegistered());
