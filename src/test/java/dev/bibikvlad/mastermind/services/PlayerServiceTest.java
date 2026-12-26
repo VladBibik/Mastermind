@@ -91,11 +91,11 @@ class PlayerServiceTest {
     @Test
     @DisplayName("Loads last selected player")
     void loadsLastSelectedPlayer() {
-        String newName = "NEW_PLAYER_NAME";
+        String playerName = "NEW_PLAYER_NAME";
         LocalizationType localizationType = LocalizationType.ENGLISH;
 
         Player player = new Player(
-                newName,
+                playerName,
                 new PlayerConfig(
                         localizationType,
                         DefaultLogoColorsBundle.INSTANCE
