@@ -273,4 +273,12 @@ public class PlayerServiceTest {
 
         assertFalse(playerService.isMultiplePlayersRegistered());
     }
+
+    @Test
+    @DisplayName("Returns false when no players are registered")
+    void returnsFalseWhenNoPlayersAreRegistered() {
+        when(playerRepository.count()).thenReturn(0);
+
+        assertFalse(playerService.isMultiplePlayersRegistered());
+    }
 }
