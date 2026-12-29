@@ -1,5 +1,6 @@
 package dev.bibikvlad.mastermind.services;
 
+import dev.bibikvlad.mastermind.model.player.Player;
 import dev.bibikvlad.mastermind.model.player.PlayerStatistics;
 import dev.bibikvlad.mastermind.persistence.player.repository.PlayerStatisticsRepository;
 import dev.bibikvlad.mastermind.values.Time;
@@ -10,7 +11,10 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -37,6 +41,20 @@ public class PlayerStatisticsServiceTest {
         when(playerStatisticsRepository.getPlayerStatistics(playerId)).thenReturn(expectedStatistics);
 
         assertEquals(expectedStatistics, playerStatisticsService.getPlayerStatistics(playerId).get());
+
+        verify(playerStatisticsRepository).getPlayerStatistics(playerId);
+    }
+
+    @Test
+    @DisplayName("Returns empty when no player statistics exists")
+    void returnsEmptyWhenNoPlayerStatisticsExists() {
+        long playerId = 1L;
+
+        when(playerStatisticsRepository.getPlayerStatistics(playerId)).thenReturn(null);
+
+        Optional<PlayerStatistics> actualStatistics = playerStatisticsService.getPlayerStatistics(playerId);
+
+        assertTrue(actualStatistics.isEmpty());
 
         verify(playerStatisticsRepository).getPlayerStatistics(playerId);
     }
