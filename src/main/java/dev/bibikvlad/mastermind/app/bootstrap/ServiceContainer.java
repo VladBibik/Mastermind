@@ -98,7 +98,7 @@ public final class ServiceContainer implements AutoCloseable {
         if (playerStatisticsService == null) {
             PlayerStatisticsDAO playerStatisticsDAO = new PlayerStatisticsJdbcDAO(connection);
             PlayerStatisticsRepository playerStatisticsRepository =
-                    new PlayerStatisticsSQLRepository(playerStatisticsDAO, transactionManager);
+                    new PlayerStatisticsSQLRepository(playerStatisticsDAO);
             playerStatisticsService = new PlayerStatisticsService(playerStatisticsRepository);
         }
 
