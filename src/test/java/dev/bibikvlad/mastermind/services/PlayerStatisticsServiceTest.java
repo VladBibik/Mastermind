@@ -18,7 +18,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-public class PlayerStatisticsServiceTest {
+class PlayerStatisticsServiceTest {
     @Mock
     private PlayerStatisticsRepository playerStatisticsRepository;
 
@@ -56,7 +56,7 @@ public class PlayerStatisticsServiceTest {
 
         Optional<PlayerStatistics> actualStatistics = playerStatisticsService.getPlayerStatistics(playerId);
 
-        assertTrue(actualStatistics.isEmpty());
+        assertEquals(Optional.empty(), actualStatistics);
 
         verify(playerStatisticsRepository).getPlayerStatistics(playerId);
     }
