@@ -1,6 +1,5 @@
 package dev.bibikvlad.mastermind.services;
 
-import dev.bibikvlad.mastermind.model.player.Player;
 import dev.bibikvlad.mastermind.model.player.PlayerStatistics;
 import dev.bibikvlad.mastermind.persistence.player.repository.PlayerStatisticsRepository;
 import dev.bibikvlad.mastermind.values.Time;
@@ -43,7 +42,7 @@ public class PlayerStatisticsServiceTest {
         Optional<PlayerStatistics> actualStatistics = playerStatisticsService.getPlayerStatistics(playerId);
 
         assertTrue(actualStatistics.isPresent());
-        assertEquals(expectedStatistics, actualStatistics.get());
+        assertEquals(Optional.of(expectedStatistics), actualStatistics);
 
         verify(playerStatisticsRepository).getPlayerStatistics(playerId);
     }
