@@ -40,7 +40,10 @@ public class PlayerStatisticsServiceTest {
 
         when(playerStatisticsRepository.getPlayerStatistics(playerId)).thenReturn(expectedStatistics);
 
-        assertEquals(expectedStatistics, playerStatisticsService.getPlayerStatistics(playerId).get());
+        Optional<PlayerStatistics> actualStatistics = playerStatisticsService.getPlayerStatistics(playerId);
+
+        assertTrue(actualStatistics.isPresent());
+        assertEquals(expectedStatistics, actualStatistics.get());
 
         verify(playerStatisticsRepository).getPlayerStatistics(playerId);
     }
