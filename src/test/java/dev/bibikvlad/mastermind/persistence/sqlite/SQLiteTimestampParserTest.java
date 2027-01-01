@@ -4,8 +4,10 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeParseException;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class SQLiteTimestampParserTest {
     @Test
@@ -17,5 +19,13 @@ class SQLiteTimestampParserTest {
         LocalDateTime actual = SQLiteTimestampParser.parse(timestamp);
 
         assertEquals(expected, actual);
+    }
+
+    @Test
+    @DisplayName("Should throw DateTimeParseException when timestamp has an invalid format")
+    void shouldThrowExceptionWhenTimestampHasInvalidFormat() {
+        String timestamp = "31-12-2026 23:45:30";
+
+        assertThrows(DateTimeParseException.class, () -> SQLiteTimestampParser.parse(timestamp));
     }
 }
